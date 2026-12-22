@@ -3,12 +3,13 @@ name: Currency Converter CI
 on:
   push:
     branches:
-      - main
-      - 'preetham48/testing'
+      - '**'
 
   pull_request:
     branches:
       - main
+
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,5 +29,5 @@ jobs:
           java-version: '25'
           cache: maven
 
-      - name: Build, test and package
+      - name: Compile, Test and Package
         run: mvn -B clean verify
