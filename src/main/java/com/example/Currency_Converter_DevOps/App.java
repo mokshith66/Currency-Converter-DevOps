@@ -10,15 +10,6 @@ public class App {
         Scanner scanner = new Scanner(System.in);
         scanner.useLocale(Locale.US);
 
-        int choice;
-        double amount;
-        double result;
-
-        // Fixed sample exchange rates
-        final double USD = 85.00;
-        final double EUR = 95.00;
-        final double GBP = 110.00;
-
         System.out.println("================================");
         System.out.println("       CURRENCY CONVERTER");
         System.out.println("================================");
@@ -33,22 +24,22 @@ public class App {
             System.out.println("6. GBP to INR");
             System.out.println("7. Exit");
 
-            System.out.print("\nEnter choice: ");
+            System.out.print("Enter choice: ");
 
             if (!scanner.hasNext()) {
                 break;
             }
 
             if (!scanner.hasNextInt()) {
-                System.out.println("Enter a valid choice!");
+                System.out.println("Invalid input!");
                 scanner.next();
                 continue;
             }
 
-            choice = scanner.nextInt();
+            int choice = scanner.nextInt();
 
             if (choice == 7) {
-                System.out.println("Thank you for using Currency Converter!");
+                System.out.println("Thank you!");
                 break;
             }
 
@@ -69,50 +60,22 @@ public class App {
                 continue;
             }
 
-            amount = scanner.nextDouble();
+            double amount = scanner.nextDouble();
 
-            if (amount < 0 || !Double.isFinite(amount)) {
-                System.out.println("Enter a valid non-negative amount!");
-                continue;
-            }
+            try {
 
-            switch (choice) {
+                double result =
+                    CurrencyConverter.convert(choice, amount);
 
-                case 1:
-                    result = amount / USD;
-                    System.out.printf(Locale.US,
-                            "Result: %.2f USD%n", result);
-                    break;
+                String currency =
+                    CurrencyConverter.getCurrency(choice);
 
-                case 2:
-                    result = amount * USD;
-                    System.out.printf(Locale.US,
-                            "Result: %.2f INR%n", result);
-                    break;
+                System.out.printf(Locale.US,
+                    "Result: %.2f %s%n", result, currency);
 
-                case 3:
-                    result = amount / EUR;
-                    System.out.printf(Locale.US,
-                            "Result: %.2f EUR%n", result);
-                    break;
+            } catch (IllegalArgumentException e) {
 
-                case 4:
-                    result = amount * EUR;
-                    System.out.printf(Locale.US,
-                            "Result: %.2f INR%n", result);
-                    break;
-
-                case 5:
-                    result = amount / GBP;
-                    System.out.printf(Locale.US,
-                            "Result: %.2f GBP%n", result);
-                    break;
-
-                case 6:
-                    result = amount * GBP;
-                    System.out.printf(Locale.US,
-                            "Result: %.2f INR%n", result);
-                    break;
+                System.out.println(e.getMessage());
             }
         }
 
