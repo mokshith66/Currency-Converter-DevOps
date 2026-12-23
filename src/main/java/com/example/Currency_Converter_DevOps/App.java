@@ -22,7 +22,9 @@ public class App {
             System.out.println("4. EUR to INR");
             System.out.println("5. INR to GBP");
             System.out.println("6. GBP to INR");
-            System.out.println("7. Exit");
+            System.out.println("7. INR to JPY");
+            System.out.println("8. JPY to INR");
+            System.out.println("9. Exit");
 
             System.out.print("Enter choice: ");
 
@@ -38,12 +40,12 @@ public class App {
 
             int choice = scanner.nextInt();
 
-            if (choice == 7) {
+            if (choice == 9) {
                 System.out.println("Thank you!");
                 break;
             }
 
-            if (choice < 1 || choice > 6) {
+            if (choice < 1 || choice > 8) {
                 System.out.println("Invalid choice!");
                 continue;
             }
