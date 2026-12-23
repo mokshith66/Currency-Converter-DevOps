@@ -34,3 +34,43 @@ This project implements continuous integration using:
 
 docker run --rm -it currency-converter
 
+
+
+
+
+
+
+
+
+\## Installation Guide
+
+
+
+\### Prerequisites
+
+\- Java JDK 25
+
+\- Apache Maven
+
+\- Git
+
+\- Docker Desktop
+
+
+
+\### Build Project
+
+mvn clean package
+
+
+
+\### Run Application
+
+java -jar target/currency-converter.jar
+
+
+
+\### Run Unit Tests
+
+mvn test
+
